@@ -128,6 +128,26 @@ function clearFieldError(field, errorEl) {
 const nameField = { input: nameInput, errorEl: nameErrorEl, wrap: nameInput.closest(".field") };
 const contactField = { input: contactInput, errorEl: contactErrorEl, wrap: contactInput.closest(".field") };
 
+// Контакт: либо телефон (11 цифр, начинается с «8»), либо почта (содержит «@»).
+function validateContact(value) {
+  if (value === "") {
+    return "Укажите телефон или email.";
+  }
+
+  const looksLikeEmail = value.includes("@") || /[a-zа-яё]/i.test(value);
+
+  if (looksLikeEmail) {
+    return value.includes("@") ? "" : "Почта должна содержать знак @.";
+  }
+
+  const digits = value.replace(/[\s()+-]/g, "");
+  if (!/^8\d{10}$/.test(digits)) {
+    return "Телефон должен состоять из 11 цифр и начинаться с 8.";
+  }
+
+  return "";
+}
+
 function validateAndSubmit(event) {
   event.preventDefault();
   clearStatus();
@@ -150,8 +170,9 @@ function validateAndSubmit(event) {
     clearFieldError(nameField, nameErrorEl);
   }
 
-  if (contactValue === "") {
-    showFieldError(contactField, contactErrorEl, "Укажите телефон или email.");
+  const contactError = validateContact(contactValue);
+  if (contactError) {
+    showFieldError(contactField, contactErrorEl, contactError);
     if (!firstInvalid) firstInvalid = contactInput;
   } else {
     clearFieldError(contactField, contactErrorEl);
