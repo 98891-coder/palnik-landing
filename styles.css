@@ -1,6 +1,6 @@
 :root {
-  --graphite: #23262b;
-  --graphite-soft: #2f343b;
+  --graphite: #1e6b45;
+  --graphite-soft: #2a7d53;
   --ink: #1c1e22;
   --muted: #5b6472;
   --line: #d9dde3;
@@ -72,7 +72,7 @@ img { max-width: 100%; display: block; }
 
 .hero__inner {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 40px;
   align-items: center;
 }
@@ -93,8 +93,6 @@ img { max-width: 100%; display: block; }
 .hero__image img {
   width: 100%;
   height: auto;
-  max-width: 420px;
-  margin-left: auto;
   border-radius: var(--radius);
 }
 
