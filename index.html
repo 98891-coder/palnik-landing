@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Паяльник — компьютерная мастерская</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <span class="logo">Паяльник</span>
+      <span class="header__tagline">Ремонт телефонов, ноутбуков и компьютеров</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <h1 class="hero__title">Ремонт техники без лишних хлопот</h1>
+        <p class="hero__subtitle">
+          Диагностика, чистка, замена батареи и курьерская доставка.
+          Отметьте нужные услуги — сумму увидите сразу.
+        </p>
+        <a class="btn btn--primary" href="#calc">Рассчитать стоимость</a>
+      </div>
+      <div class="hero__image">
+        <img src="Панда.png" alt="Панда с ноутбуком" width="480" height="480">
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="calc" class="section calc">
+      <div class="container">
+        <h2 class="section__title">Услуги и расчёт</h2>
+        <p class="section__lead">Отметьте одну или несколько услуг — сумма обновится сразу.</p>
+
+        <div class="calc__layout">
+          <div class="services" id="services"><!-- карточки услуг заполняются из script.js --></div>
+
+          <aside class="summary" aria-live="polite">
+            <h3 class="summary__title">Ваш расчёт</h3>
+            <ul class="summary__list" id="summary-list">
+              <li class="summary__empty" id="summary-empty">Услуги не выбраны</li>
+            </ul>
+            <div class="summary__total">
+              <span>Итого</span>
+              <span class="summary__sum" id="total">0&nbsp;₽</span>
+            </div>
+            <p class="summary__error" id="services-error" hidden></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section request">
+      <div class="container">
+        <h2 class="section__title">Оставить заявку</h2>
+        <p class="section__lead">Укажите имя и один контакт — телефон или почту.</p>
+
+        <form class="request__form" id="request-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="name">Имя</label>
+            <input class="field__input" type="text" id="name" name="name" autocomplete="name">
+            <p class="field__error" id="name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="contact">Телефон или email</label>
+            <input class="field__input" type="text" id="contact" name="contact" autocomplete="email">
+            <p class="field__error" id="contact-error" hidden></p>
+          </div>
+
+          <div class="request__actions">
+            <button class="btn btn--primary" type="submit">Отправить заявку</button>
+            <p class="request__status" id="form-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__brand">Паяльник</span>
+      <span class="footer__note">Демонстрационная страница для локального просмотра.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

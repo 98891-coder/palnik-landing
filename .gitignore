@@ -1,0 +1,15 @@
+# Служебные файлы и локальные данные — не публикуем.
+.env
+.env.*
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
